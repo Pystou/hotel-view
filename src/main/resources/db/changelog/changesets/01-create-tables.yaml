@@ -1,0 +1,148 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: alexpustoshila
+      changes:
+       - createTable:
+           tableName: brands
+           columns:
+             - column:
+                 name: id
+                 type: bigint
+                 autoIncrement: true
+                 constraints:
+                   primaryKey: true
+                   nullable: false
+             - column:
+                 name: name
+                 type: varchar(255)
+                 constraints:
+                   nullable: false
+             - column:
+                 name: description
+                 type: text
+
+       - createTable:
+           tableName: hotels
+           columns:
+             - column:
+                 name: id
+                 type: bigint
+                 autoIncrement: true
+                 constraints:
+                   primaryKey: true
+                   nullable: false
+             - column:
+                 name: name
+                 type: varchar(255)
+                 constraints:
+                   nullable: false
+             - column:
+                 name: description
+                 type: text
+             - column:
+                 name: brand_id
+                 type: bigint
+             - column:
+                 name: house_number
+                 type: int
+                 constraints:
+                   nullable: false
+             - column:
+                 name: street
+                 type: varchar(255)
+                 constraints:
+                   nullable: false
+             - column:
+                 name: city
+                 type: varchar(255)
+                 constraints:
+                   nullable: false
+             - column:
+                 name: country
+                 type: int
+                 constraints:
+                   nullable: false
+             - column:
+                 name: postCode
+                 type: varchar(50)
+                 constraints:
+                   nullable: false
+             - column:
+                 name: phone
+                 type: varchar(50)
+                 constraints:
+                   nullable: false
+             - column:
+                 name: email
+                 type: varchar(255)
+                 constraints:
+                   nullable: false
+             - column:
+                 name: checkIn
+                 type: varchar(10)
+                 constraints:
+                   nullable: false
+             - column:
+                 name: checkOut
+                 type: varchar(10)
+
+       - addForeignKeyConstraint:
+           baseTableName: hotels
+           baseColumnNames: brand_id
+           constraintName: fk_hotels_brand
+           referencedTableName: brands
+           referencedColumnNames: id
+           onDelete: SET NULL
+
+       - createTable:
+           tableName: amenities
+           columns:
+             - column:
+                 name: id
+                 type: bigint
+                 autoIncrement: true
+                 constraints:
+                   primaryKey: true
+                   nullable: false
+             - column:
+                 name: name
+                 type: varchar(255)
+                 constraints:
+                   nullable: false
+                   unique: true
+
+       - createTable:
+           tableName: hotel_amenities
+           columns:
+             - column:
+                 name: hotel_id
+                 type: bigint
+                 constraints:
+                   nullable: false
+             - column:
+                 name: amenity_id
+                 type: bigint
+                 constraints:
+                   nullable: false
+
+       - addPrimaryKey:
+           tableName: hotel_amenities
+           columnNames: hotel_id, amenity_id
+           constraintName: pk_hotel_amenities
+
+       - addForeignKeyConstraint:
+           baseTableName: hotel_amenities
+           baseColumnNames: hotel_id
+           constraintName: fk_ha_hotel
+           referencedTableName: hotels
+           referencedColumnNames: id
+           onDelete: CASCADE
+
+       - addForeignKeyConstraint:
+           baseTableName: hotel_amenities
+           baseColumnNames: amenity_id
+           constraintName: fk_ha_amenity
+           referencedTableName: amenities
+           referencedColumnNames: id
+           onDelete: CASCADE
