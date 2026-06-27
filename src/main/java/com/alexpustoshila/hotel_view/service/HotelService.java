@@ -1,0 +1,11 @@
+package com.alexpustoshila.hotel_view.service;
+
+import com.alexpustoshila.hotel_view.dto.HotelDetailsDto;
+import com.alexpustoshila.hotel_view.dto.HotelShortDto;
+
+import java.util.List;
+
+public interface HotelService {
+    List<HotelShortDto> getAllHotelShortInfo();
+    HotelDetailsDto getHotelDetailsById(Long id);
+}

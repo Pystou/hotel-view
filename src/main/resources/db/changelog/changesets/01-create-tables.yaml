@@ -60,11 +60,11 @@ databaseChangeLog:
                    nullable: false
              - column:
                  name: country
-                 type: int
+                 type: varchar(255)
                  constraints:
                    nullable: false
              - column:
-                 name: postCode
+                 name: post_code
                  type: varchar(50)
                  constraints:
                    nullable: false
@@ -79,12 +79,12 @@ databaseChangeLog:
                  constraints:
                    nullable: false
              - column:
-                 name: checkIn
+                 name: check_in
                  type: varchar(10)
                  constraints:
                    nullable: false
              - column:
-                 name: checkOut
+                 name: check_out
                  type: varchar(10)
 
        - addForeignKeyConstraint:
