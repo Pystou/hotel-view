@@ -2,6 +2,7 @@ package com.alexpustoshila.hotel_view.service;
 
 import com.alexpustoshila.hotel_view.dto.*;
 import com.alexpustoshila.hotel_view.entity.*;
+import com.alexpustoshila.hotel_view.repository.AmenityRepository;
 import com.alexpustoshila.hotel_view.repository.BrandRepository;
 import com.alexpustoshila.hotel_view.repository.HotelRepository;
 import com.alexpustoshila.hotel_view.repository.HotelSpecifications;
@@ -16,10 +17,12 @@ public class HotelServiceImpl implements HotelService {
 
     private final HotelRepository hotelRepository;
     private final BrandRepository brandRepository;
+    private final AmenityRepository amenityRepository;
 
-    public HotelServiceImpl(HotelRepository hotelRepository, BrandRepository brandRepository){
+    public HotelServiceImpl(HotelRepository hotelRepository, BrandRepository brandRepository, AmenityRepository amenityRepository){
         this.hotelRepository = hotelRepository;
         this.brandRepository = brandRepository;
+        this.amenityRepository = amenityRepository;
     }
 
     @Override
@@ -86,6 +89,23 @@ public class HotelServiceImpl implements HotelService {
         Hotel savedHotel = hotelRepository.save(hotel);
 
         return convertToShortDto(savedHotel);
+    }
+
+    @Override
+    @Transactional
+    public void addAmenitiesToHotel(Long id, List<String> amenities) {
+        Hotel hotel = hotelRepository.findById(id).orElseThrow(()->new RuntimeException("Hotel not found with id: " + id));
+
+        for (String amenityName : amenities){
+            if (amenityName == null || amenityName.isBlank())
+                continue;
+
+            Amenity amenity = amenityRepository.findByName(amenityName).orElseGet(() -> amenityRepository.save(new Amenity(amenityName)));
+
+            hotel.getAmenities().add(amenity);
+        }
+
+        hotelRepository.save(hotel);
     }
 
     private HotelDetailsDto convertToDetailsDto(Hotel hotel){

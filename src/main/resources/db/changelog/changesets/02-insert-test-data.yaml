@@ -11,12 +11,10 @@ databaseChangeLog:
         - insert:
             tableName: amenities
             columns:
-              - column: { name: id, value: 1 }
               - column: { name: name, value: "Free parking" }
         - insert:
             tableName: amenities
             columns:
-              - column: { name: id, value: 2 }
               - column: { name: name, value: "Free WiFi" }
 
         - insert:
