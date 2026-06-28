@@ -3,10 +3,7 @@ package com.alexpustoshila.hotel_view.controller;
 import com.alexpustoshila.hotel_view.dto.HotelDetailsDto;
 import com.alexpustoshila.hotel_view.dto.HotelShortDto;
 import com.alexpustoshila.hotel_view.service.HotelService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -28,5 +25,16 @@ public class HotelController {
     @GetMapping("/hotels/{id}")
     public HotelDetailsDto getHotelById(@PathVariable Long id){
         return hotelService.getHotelDetailsById(id);
+    }
+
+    @GetMapping("/search")
+    public List<HotelShortDto> searchHotels(
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String brand,
+            @RequestParam(required = false) String city,
+            @RequestParam(required = false) String country,
+            @RequestParam(required = false) String amenity) {
+
+        return hotelService.searchHotels(name, brand, city, country, amenity);
     }
 }

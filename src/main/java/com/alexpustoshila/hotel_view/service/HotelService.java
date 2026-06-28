@@ -8,4 +8,6 @@ import java.util.List;
 public interface HotelService {
     List<HotelShortDto> getAllHotelShortInfo();
     HotelDetailsDto getHotelDetailsById(Long id);
+    List<HotelShortDto> searchHotels(String name, String brand, String city, String country, String amenity);
+
 }

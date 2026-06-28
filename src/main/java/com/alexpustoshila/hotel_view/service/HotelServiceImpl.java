@@ -4,10 +4,11 @@ import com.alexpustoshila.hotel_view.dto.*;
 import com.alexpustoshila.hotel_view.entity.Amenity;
 import com.alexpustoshila.hotel_view.entity.Hotel;
 import com.alexpustoshila.hotel_view.repository.HotelRepository;
+import com.alexpustoshila.hotel_view.repository.HotelSpecifications;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class HotelServiceImpl implements HotelService {
@@ -22,7 +23,7 @@ public class HotelServiceImpl implements HotelService {
     public List<HotelShortDto> getAllHotelShortInfo() {
         List<Hotel> hotels = hotelRepository.findAll();
 
-        return hotels.stream().map(this::convertToShortDto).collect(Collectors.toList());
+        return hotels.stream().map(this::convertToShortDto).toList();
     }
 
     @Override
@@ -30,6 +31,19 @@ public class HotelServiceImpl implements HotelService {
         Hotel hotel = hotelRepository.findById(id).orElseThrow(()-> new RuntimeException("Hotel not found with id: " + id));
 
         return convertToDetailsDto(hotel);
+    }
+
+    @Override
+    public List<HotelShortDto> searchHotels(String name, String brand, String city, String country, String amenity) {
+        Specification<Hotel> hotelSpecification = Specification.where(HotelSpecifications.hasName(name))
+                .and(HotelSpecifications.hasBrand(brand))
+                .and(HotelSpecifications.hasCity(city))
+                .and(HotelSpecifications.hasCountry(country))
+                .and(HotelSpecifications.hasAmenity(amenity));
+
+        List<Hotel> filteredHotels = hotelRepository.findAll(hotelSpecification);
+
+        return filteredHotels.stream().map(this::convertToShortDto).toList();
     }
 
     private HotelDetailsDto convertToDetailsDto(Hotel hotel){
