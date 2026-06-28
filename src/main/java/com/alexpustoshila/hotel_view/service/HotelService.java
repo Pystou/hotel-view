@@ -5,6 +5,7 @@ import com.alexpustoshila.hotel_view.dto.HotelDetailsDto;
 import com.alexpustoshila.hotel_view.dto.HotelShortDto;
 
 import java.util.List;
+import java.util.Map;
 
 public interface HotelService {
     List<HotelShortDto> getAllHotelShortInfo();
@@ -15,4 +16,6 @@ public interface HotelService {
     HotelShortDto createHotel(HotelCreateDto createDto);
 
     void addAmenitiesToHotel(Long id, List<String> amenities);
+
+    Map<String, Long> getHistogramByParam(String param);
 }

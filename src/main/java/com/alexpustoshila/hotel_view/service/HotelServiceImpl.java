@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class HotelServiceImpl implements HotelService {
@@ -106,6 +108,23 @@ public class HotelServiceImpl implements HotelService {
         }
 
         hotelRepository.save(hotel);
+    }
+
+    @Override
+    public Map<String, Long> getHistogramByParam(String param) {
+        List<Hotel> hotels = hotelRepository.findAll();
+
+        return switch (param.toLowerCase()) {
+            case "brand" -> hotels.stream().filter(hotel -> hotel.getBrand() != null)
+                    .collect(Collectors.groupingBy(hotel -> hotel.getBrand().getName(), Collectors.counting()));
+            case "city" ->
+                    hotels.stream().collect(Collectors.groupingBy(hotel -> hotel.getAddress().getCity(), Collectors.counting()));
+            case "country" ->
+                    hotels.stream().collect(Collectors.groupingBy(hotel -> hotel.getAddress().getCountry(), Collectors.counting()));
+            case "amenities" -> hotels.stream().flatMap(h -> h.getAmenities().stream().map(Amenity::getName))
+                    .collect(Collectors.groupingBy(name -> name, Collectors.counting()));
+            default -> throw new IllegalArgumentException("Unknown histogram parameter: " + param);
+        };
     }
 
     private HotelDetailsDto convertToDetailsDto(Hotel hotel){

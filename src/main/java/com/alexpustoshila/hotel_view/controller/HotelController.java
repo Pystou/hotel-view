@@ -50,4 +50,9 @@ public class HotelController {
     public void addAmenitiesToHotel(@PathVariable Long id, @RequestBody List<String> amenities){
         hotelService.addAmenitiesToHotel(id, amenities);
     }
+
+    @GetMapping("/histogram/{param}")
+    public java.util.Map<String, Long> getHistogram(@PathVariable String param) {
+        return hotelService.getHistogramByParam(param);
+    }
 }
