@@ -42,8 +42,7 @@ public class Hotel {
 
     protected Hotel() {}
 
-    public Hotel(Long id, String name, String description, Brand brand, Address address, Contacts contacts, ArrivalTime arrivalTime) {
-        this.id = id;
+    public Hotel(String name, String description, Brand brand, Address address, Contacts contacts, ArrivalTime arrivalTime) {
         this.name = name;
         this.description = description;
         this.brand = brand;

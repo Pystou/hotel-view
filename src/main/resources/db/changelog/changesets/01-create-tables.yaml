@@ -18,9 +18,6 @@ databaseChangeLog:
                  type: varchar(255)
                  constraints:
                    nullable: false
-             - column:
-                 name: description
-                 type: text
 
        - createTable:
            tableName: hotels

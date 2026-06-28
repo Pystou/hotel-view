@@ -13,14 +13,10 @@ public class Brand {
     @Column(nullable = false)
     private String name;
 
-    @Column
-    private String description;
-
     protected Brand() {}
 
-    public Brand(String name, String description) {
+    public Brand(String name) {
         this.name = name;
-        this.description = description;
     }
 
     public Long getId() {
@@ -39,11 +35,4 @@ public class Brand {
         this.name = name;
     }
 
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
 }

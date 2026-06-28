@@ -6,9 +6,7 @@ databaseChangeLog:
         - insert:
             tableName: brands
             columns:
-              - column: { name: id, value: 1 }
               - column: { name: name, value: "Hilton" }
-              - column: { name: description, value: "Hilton Worldwide Holdings Inc. is an American multinational hospitality company..." }
 
         - insert:
             tableName: amenities
@@ -24,7 +22,6 @@ databaseChangeLog:
         - insert:
             tableName: hotels
             columns:
-              - column: { name: id, value: 1 }
               - column: { name: name, value: "DoubleTree by Hilton Minsk" }
               - column: { name: description, value: "The DoubleTree by Hilton Hotel Minsk offers 193 luxurious rooms in the Belorussian capital and stunning views of Minsk city from the hotel's 20th floor ..." }
               - column: { name: brand_id, value: 1 }

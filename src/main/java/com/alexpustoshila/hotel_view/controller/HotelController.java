@@ -1,8 +1,10 @@
 package com.alexpustoshila.hotel_view.controller;
 
+import com.alexpustoshila.hotel_view.dto.HotelCreateDto;
 import com.alexpustoshila.hotel_view.dto.HotelDetailsDto;
 import com.alexpustoshila.hotel_view.dto.HotelShortDto;
 import com.alexpustoshila.hotel_view.service.HotelService;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -36,5 +38,11 @@ public class HotelController {
             @RequestParam(required = false) String amenity) {
 
         return hotelService.searchHotels(name, brand, city, country, amenity);
+    }
+
+    @PostMapping("/hotels")
+    @ResponseStatus(HttpStatus.CREATED)
+    public HotelShortDto createHotel(@RequestBody HotelCreateDto createDto) {
+        return hotelService.createHotel(createDto);
     }
 }

@@ -1,12 +1,13 @@
 package com.alexpustoshila.hotel_view.service;
 
 import com.alexpustoshila.hotel_view.dto.*;
-import com.alexpustoshila.hotel_view.entity.Amenity;
-import com.alexpustoshila.hotel_view.entity.Hotel;
+import com.alexpustoshila.hotel_view.entity.*;
+import com.alexpustoshila.hotel_view.repository.BrandRepository;
 import com.alexpustoshila.hotel_view.repository.HotelRepository;
 import com.alexpustoshila.hotel_view.repository.HotelSpecifications;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -14,9 +15,11 @@ import java.util.List;
 public class HotelServiceImpl implements HotelService {
 
     private final HotelRepository hotelRepository;
+    private final BrandRepository brandRepository;
 
-    public HotelServiceImpl(HotelRepository hotelRepository){
+    public HotelServiceImpl(HotelRepository hotelRepository, BrandRepository brandRepository){
         this.hotelRepository = hotelRepository;
+        this.brandRepository = brandRepository;
     }
 
     @Override
@@ -44,6 +47,45 @@ public class HotelServiceImpl implements HotelService {
         List<Hotel> filteredHotels = hotelRepository.findAll(hotelSpecification);
 
         return filteredHotels.stream().map(this::convertToShortDto).toList();
+    }
+
+    @Override
+    @Transactional
+    public HotelShortDto createHotel(HotelCreateDto createDto) {
+        Brand brand = null;
+        if(createDto.getBrand() != null && !createDto.getBrand().isBlank())
+            brand = brandRepository.findByName(createDto.getBrand()).orElseGet(() -> brandRepository.save(new Brand(createDto.getBrand())));
+
+        Address address = new Address(
+                createDto.getAddress().getHouseNumber(),
+                createDto.getAddress().getStreet(),
+                createDto.getAddress().getCity(),
+                createDto.getAddress().getCountry(),
+                createDto.getAddress().getPostCode()
+        );
+
+        Contacts contacts = new Contacts(
+                createDto.getContacts().getPhone(),
+                createDto.getContacts().getEmail()
+        );
+
+        ArrivalTime arrivalTime = new ArrivalTime(
+                createDto.getArrivalTime().getCheckIn(),
+                createDto.getArrivalTime().getCheckOut()
+        );
+
+        Hotel hotel = new Hotel(
+                createDto.getName(),
+                createDto.getDescription(),
+                brand,
+                address,
+                contacts,
+                arrivalTime
+        );
+
+        Hotel savedHotel = hotelRepository.save(hotel);
+
+        return convertToShortDto(savedHotel);
     }
 
     private HotelDetailsDto convertToDetailsDto(Hotel hotel){
