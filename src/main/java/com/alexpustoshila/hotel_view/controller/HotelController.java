@@ -35,9 +35,9 @@ public class HotelController {
             @RequestParam(required = false) String brand,
             @RequestParam(required = false) String city,
             @RequestParam(required = false) String country,
-            @RequestParam(required = false) String amenity) {
+            @RequestParam(required = false) String amenities) {
 
-        return hotelService.searchHotels(name, brand, city, country, amenity);
+        return hotelService.searchHotels(name, brand, city, country, amenities);
     }
 
     @PostMapping("/hotels")
